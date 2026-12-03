@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Console | GreenGrid Commons</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold mb-0">Administrator Console</h1>
+        <a th:href="@{/}" class="btn btn-outline-secondary btn-sm">Portal Home</a>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="card border p-4">
+                <h2 class="h5 fw-bold mb-3">Publish Awareness Article</h2>
+                <form th:action="@{/admin/articles}" method="post">
+                    <input type="text" name="title" class="form-control mb-2" placeholder="Title" required>
+                    <select name="energyType" class="form-select mb-2">
+                        <option value="SOLAR">SOLAR</option>
+                        <option value="WIND">WIND</option>
+                        <option value="HYDRO">HYDRO</option>
+                        <option value="BIOMASS">BIOMASS</option>
+                    </select>
+                    <input type="text" name="summary" class="form-control mb-2" placeholder="Summary" required>
+                    <textarea name="content" class="form-control mb-3" rows="3" placeholder="Content" required></textarea>
+                    <button type="submit" class="btn btn-success w-100">Publish</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <div class="card border p-4 mb-4">
+                <h2 class="h5 fw-bold mb-3">Manage Projects</h2>
+                <div class="d-flex justify-content-between align-items-center border-bottom py-2" th:each="p : ${projects}">
+                    <span th:text="${p.title + ' (' + p.progressPercent + '%)'}"></span>
+                    <form th:action="@{/admin/projects/{id}/complete(id=${p.id})}" method="post">
+                        <button type="submit" class="btn btn-sm btn-outline-success">Complete</button>
+                    </form>
+                </div>
+            </div>
+            <div class="card border p-4">
+                <h2 class="h5 fw-bold mb-3">Resolve Complaints</h2>
+                <div class="border-bottom py-2" th:each="c : ${complaints}">
+                    <p class="fw-semibold mb-1" th:text="${c.subject + ' [' + c.status + ']'}"></p>
+                    <form th:action="@{/admin/complaints/{id}/resolve(id=${c.id})}" method="post" class="d-flex gap-2">
+                        <input type="text" name="adminResponse" class="form-control form-control-sm" placeholder="Response" required>
+                        <button type="submit" class="btn btn-sm btn-success">Resolve</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Community Renewable Energy Awareness & Management Portal",
+  "description": "Community portal for renewable energy awareness, solar and electricity savings calculators, PM Surya Ghar scheme guidance, local clean-energy projects, events, and civic feedback.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
